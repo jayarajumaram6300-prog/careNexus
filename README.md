@@ -2,6 +2,30 @@
 
 **careNexus** is a full-stack clinical monitoring, AI patient risk triage, trigger alerting, and notification coordination platform built with **Python/Flask**, **Boto3**, **Amazon DynamoDB**, **Amazon SNS**, **AWS IAM Roles (EC2 Instance Profiles)**, and a responsive **HTML5 / CSS3 / JavaScript** frontend.
 
+> **Live Demo:** [https://carenexus-nu.vercel.app](https://carenexus-nu.vercel.app)
+
+---
+
+## Screenshots
+
+### Command Center Dashboard
+![Command Center Dashboard](docs/screenshots/dashboard.png)
+
+### Patients Roster & AI Risk Scores
+![Patients Roster](docs/screenshots/patients.png)
+
+### Vitals Intake & AI Triage Simulator
+![Vitals Intake and AI Triage](docs/screenshots/vitals.png)
+
+### Trigger Alerts Center
+![Trigger Alerts Center](docs/screenshots/alerts.png)
+
+### AI Trigger Rules & Thresholds
+![AI Trigger Rules](docs/screenshots/rules.png)
+
+### Amazon SNS Notification Hub & Diagnostics
+![Amazon SNS Notification Hub](docs/screenshots/notifications.png)
+
 ---
 
 ## 1. Project Overview & Problem Statement
