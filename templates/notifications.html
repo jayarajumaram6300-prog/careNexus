@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}SNS Notifications{% endblock %}
+{% block page_title %}Amazon SNS Notification Hub{% endblock %}
+{% block page_subtitle %}Inspect dispatched alerts, verify AWS vs Local Demo mode, and send test notifications{% endblock %}
+
+{% block content %}
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>AWS Integration Diagnostics</h2>
+        <p class="card-sub">Current runtime mode &amp; IAM-backed service configuration</p>
+      </div>
+      <button class="btn btn-outline btn-xs" id="resetDemoBtn">Reset Demo Data</button>
+    </div>
+    <div id="systemDiagnostics" class="diag-list">
+      <div class="empty-state">Loading system diagnostics...</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Send Test SNS Notification</h2>
+        <p class="card-sub">Publishes to Amazon SNS in AWS mode or logs locally in demo mode</p>
+      </div>
+    </div>
+    <form id="testNotifForm" class="form-grid">
+      <div class="form-group span-2">
+        <label for="testNotifSubject">Subject</label>
+        <input type="text" id="testNotifSubject" class="input" value="careNexus SNS Dispatch Verification" required />
+      </div>
+      <div class="form-group">
+        <label for="testNotifSeverity">Severity</label>
+        <select id="testNotifSeverity" class="input">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+          <option value="critical">Critical</option>
+        </select>
+      </div>
+      <div class="form-group span-2">
+        <label for="testNotifMessage">Message Payload</label>
+        <textarea id="testNotifMessage" class="input" rows="3" required>Test alert verifying careNexus Amazon SNS notification routing for clinical care teams.</textarea>
+      </div>
+      <div class="span-2 form-actions">
+        <button type="submit" class="btn btn-primary">Dispatch Notification</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>Notification Dispatch Log</h2>
+      <p class="card-sub">Every patient alert, escalation, resolution, and test dispatch</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Severity</th>
+          <th>Subject &amp; Message</th>
+          <th>Channel</th>
+          <th>Message ID</th>
+          <th>Status</th>
+          <th class="right">Action</th>
+        </tr>
+      </thead>
+      <tbody id="notificationsTableBody">
+        <tr><td colspan="7" class="muted center">Loading notifications...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
