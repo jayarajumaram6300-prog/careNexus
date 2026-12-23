@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Environment & Local Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Runtime / Local Demo State (keep template if tracked separately)
+instance/*.tmp
+instance/*.bak
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+.vercel
+.env*
