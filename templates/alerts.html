@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Trigger Alerts{% endblock %}
+{% block page_title %}Trigger Alerts Center{% endblock %}
+{% block page_subtitle %}Acknowledge, escalate, and resolve patient alerts with full audit notes{% endblock %}
+
+{% block content %}
+<section class="toolbar">
+  <div class="toolbar-left">
+    <input type="search" id="alertSearch" class="input" placeholder="Search alert ID, patient, rule..." />
+    <select id="alertStatusFilter" class="input select-sm">
+      <option value="all">All Statuses</option>
+      <option value="open">Open</option>
+      <option value="acknowledged">Acknowledged</option>
+      <option value="escalated">Escalated</option>
+      <option value="resolved">Resolved</option>
+    </select>
+    <select id="alertSeverityFilter" class="input select-sm">
+      <option value="all">All Severities</option>
+      <option value="critical">Critical</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+  </div>
+  <div class="toolbar-right">
+    <button class="btn btn-primary" id="manualAlertBtn">+ Raise Manual Alert</button>
+  </div>
+</section>
+
+<section class="card">
+  <div id="alertsListContainer" class="stack-list">
+    <div class="empty-state">Loading trigger alerts...</div>
+  </div>
+</section>
+{% endblock %}
