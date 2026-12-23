@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}AI Trigger Rules{% endblock %}
+{% block page_title %}AI Trigger Rules &amp; Thresholds{% endblock %}
+{% block page_subtitle %}Configure clinical rules that fire patient alerts and Amazon SNS notifications{% endblock %}
+
+{% block content %}
+<section class="toolbar">
+  <div class="toolbar-left">
+    <p class="muted">Rules apply globally (<code>ALL</code>) or to an individual patient profile.</p>
+  </div>
+  <div class="toolbar-right">
+    <button class="btn btn-primary" id="addRuleBtn">+ Create Trigger Rule</button>
+  </div>
+</section>
+
+<section class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Rule Name</th>
+          <th>Scope</th>
+          <th>Condition</th>
+          <th>Severity</th>
+          <th>Notification Channel</th>
+          <th>State</th>
+          <th class="right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="rulesTableBody">
+        <tr><td colspan="7" class="muted center">Loading rules...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
