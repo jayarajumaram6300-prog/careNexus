@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Command Center{% endblock %}
+{% block page_title %}Command Center{% endblock %}
+{% block page_subtitle %}Live AI patient risk scoring, trigger alerts, and Amazon SNS dispatch status{% endblock %}
+
+{% block content %}
+<section class="kpi-grid" id="dashboardKpis">
+  <div class="kpi-card">
+    <div class="kpi-label">Monitored Patients</div>
+    <div class="kpi-value" id="kpiPatients">—</div>
+    <div class="kpi-meta" id="kpiCriticalPatients">Loading roster...</div>
+  </div>
+  <div class="kpi-card kpi-alert">
+    <div class="kpi-label">Open Trigger Alerts</div>
+    <div class="kpi-value" id="kpiOpenAlerts">—</div>
+    <div class="kpi-meta" id="kpiCriticalAlerts">0 critical active</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Avg AI Risk Score</div>
+    <div class="kpi-value" id="kpiAvgRisk">—</div>
+    <div class="kpi-meta">Scale 0–100 (NEWS2-inspired)</div>
+  </div>
+  <div class="kpi-card kpi-success">
+    <div class="kpi-label">SNS Notifications Sent</div>
+    <div class="kpi-value" id="kpiNotifications">—</div>
+    <div class="kpi-meta" id="kpiActiveRules">0 active trigger rules</div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Priority Alert Queue</h2>
+        <p class="card-sub">Highest-severity open alerts awaiting care-team action</p>
+      </div>
+      <a href="/alerts" class="link-btn">View all &rarr;</a>
+    </div>
+    <div id="priorityAlertsList" class="stack-list">
+      <div class="empty-state">Loading active alerts...</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>AI Risk &amp; Alert Breakdown</h2>
+        <p class="card-sub">Current patient triage tiers &amp; open alert severity</p>
+      </div>
+      <button class="btn btn-outline btn-xs" id="quickSimBtn">Simulate Surge</button>
+    </div>
+    <div class="charts-grid">
+      <div>
+        <h4 class="chart-title">Patient Risk Tiers</h4>
+        <div id="riskChart" class="bar-chart"></div>
+      </div>
+      <div>
+        <h4 class="chart-title">Open Alerts by Severity</h4>
+        <div id="severityChart" class="bar-chart"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>High-Risk Patients</h2>
+        <p class="card-sub">Sorted by real-time AI deterioration score</p>
+      </div>
+      <a href="/patients" class="link-btn">Manage patients &rarr;</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Ward</th>
+            <th>AI Risk</th>
+            <th>Latest Vitals</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="highRiskPatientsBody">
+          <tr><td colspan="5" class="muted center">Loading patients...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Recent SNS Notification Feed</h2>
+        <p class="card-sub">Amazon SNS dispatches &amp; local demo simulations</p>
+      </div>
+      <a href="/notifications" class="link-btn">Notification hub &rarr;</a>
+    </div>
+    <div id="recentNotificationsList" class="stack-list">
+      <div class="empty-state">Loading notifications...</div>
+    </div>
+  </div>
+</section>
+{% endblock %}
