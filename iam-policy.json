@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CareNexusDynamoDBAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:YOUR_REGION:YOUR_ACCOUNT_ID:table/careNexus_Patients",
+        "arn:aws:dynamodb:YOUR_REGION:YOUR_ACCOUNT_ID:table/careNexus_Vitals",
+        "arn:aws:dynamodb:YOUR_REGION:YOUR_ACCOUNT_ID:table/careNexus_Alerts",
+        "arn:aws:dynamodb:YOUR_REGION:YOUR_ACCOUNT_ID:table/careNexus_Rules",
+        "arn:aws:dynamodb:YOUR_REGION:YOUR_ACCOUNT_ID:table/careNexus_Notifications"
+      ]
+    },
+    {
+      "Sid": "CareNexusSNSPublish",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish",
+        "sns:GetTopicAttributes"
+      ],
+      "Resource": "arn:aws:sns:YOUR_REGION:YOUR_ACCOUNT_ID:careNexus-patient-alerts"
+    },
+    {
+      "Sid": "CareNexusIdentityCheck",
+      "Effect": "Allow",
+      "Action": [
+        "sts:GetCallerIdentity"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
