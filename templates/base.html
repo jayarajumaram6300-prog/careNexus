@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}careNexus{% endblock %} — AI Patient Trigger & Alert Platform</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/carenexus-logo.svg') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="{{ active_page }}">
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='images/carenexus-logo.svg') }}" alt="careNexus" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">careNexus</span>
+          <span class="brand-sub">AI Care Connect</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="nav-list">
+        <a href="/" class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" class="nav-icon"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Command Center</span>
+        </a>
+        <a href="/patients" class="nav-item {% if active_page == 'patients' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" class="nav-icon"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16 19a4.5 4.5 0 0 1 5.5-4.3"/></svg>
+          <span>Patients</span>
+        </a>
+        <a href="/vitals" class="nav-item {% if active_page == 'vitals' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
+          <span>Vitals &amp; AI Triage</span>
+        </a>
+        <a href="/alerts" class="nav-item {% if active_page == 'alerts' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M12 3l9 16H3L12 3z"/><path d="M12 9v4M12 16h.01"/></svg>
+          <span>Trigger Alerts</span>
+          <span class="nav-badge" id="navOpenAlertsCount" hidden>0</span>
+        </a>
+        <a href="/rules" class="nav-item {% if active_page == 'rules' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>
+          <span>AI Trigger Rules</span>
+        </a>
+        <a href="/notifications" class="nav-item {% if active_page == 'notifications' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+          <span>SNS Notifications</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mode-card" id="sidebarModeCard">
+          <div class="mode-dot" id="sidebarModeDot"></div>
+          <div>
+            <div class="mode-title" id="sidebarModeTitle">Checking Mode...</div>
+            <div class="mode-sub" id="sidebarModeSub">DynamoDB + SNS</div>
+          </div>
+        </div>
+        <div class="role-selector">
+          <label for="activeRoleSelect">Active Care Role</label>
+          <select id="activeRoleSelect">
+            <option value="Nurse Liam Ortiz">Triage Nurse (Liam Ortiz)</option>
+            <option value="Dr. Maya Patel">Physician (Dr. Maya Patel)</option>
+            <option value="Dr. Hannah Brooks">Cardiology (Dr. Hannah Brooks)</option>
+            <option value="Platform Admin">Platform Administrator</option>
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" class="nav-icon"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title">{% block page_title %}Command Center{% endblock %}</h1>
+            <p class="page-subtitle">{% block page_subtitle %}Real-time AI patient risk monitoring, trigger alerts &amp; SNS notifications{% endblock %}</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="status-pill" id="topbarModePill">Loading...</span>
+          <a href="/vitals" class="btn btn-primary btn-sm">+ Log Vitals</a>
+        </div>
+      </header>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Global Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
