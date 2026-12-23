@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Patients{% endblock %}
+{% block page_title %}Patients Roster{% endblock %}
+{% block page_subtitle %}Enroll connected patients, review AI risk briefs, and inspect vital histories{% endblock %}
+
+{% block content %}
+<section class="toolbar">
+  <div class="toolbar-left">
+    <input type="search" id="patientSearch" class="input" placeholder="Search name, ID, ward, condition..." />
+    <select id="patientStatusFilter" class="input select-sm">
+      <option value="all">All Statuses</option>
+      <option value="critical">Critical</option>
+      <option value="monitoring">Monitoring</option>
+      <option value="stable">Stable</option>
+      <option value="discharged">Discharged</option>
+    </select>
+  </div>
+  <div class="toolbar-right">
+    <button class="btn btn-primary" id="addPatientBtn">+ Enroll Patient</button>
+  </div>
+</section>
+
+<section class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Ward / Condition</th>
+          <th>Care Team</th>
+          <th>AI Risk Score</th>
+          <th>Status</th>
+          <th>Latest Vitals</th>
+          <th class="right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="patientsTableBody">
+        <tr><td colspan="7" class="muted center">Loading patients...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
