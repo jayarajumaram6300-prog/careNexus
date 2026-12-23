@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Vitals & AI Triage{% endblock %}
+{% block page_title %}Vitals Intake &amp; AI Triage{% endblock %}
+{% block page_subtitle %}Submit telemetry readings to run instant AI risk scoring, rule triggers &amp; SNS alerts{% endblock %}
+
+{% block content %}
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Record Patient Vitals</h2>
+        <p class="card-sub">Manual, bedside monitor, or wearable telemetry intake</p>
+      </div>
+    </div>
+    <form id="vitalsForm" class="form-grid">
+      <div class="form-group span-2">
+        <label for="vitalPatientSelect">Patient *</label>
+        <select id="vitalPatientSelect" name="patient_id" class="input" required></select>
+      </div>
+      <div class="form-group">
+        <label for="vitalSource">Telemetry Source</label>
+        <select id="vitalSource" name="source" class="input">
+          <option value="bedside">Bedside Monitor</option>
+          <option value="wearable">IoT Wearable</option>
+          <option value="manual">Manual Check-In</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="vitalHr">Heart Rate (bpm) *</label>
+        <input type="number" id="vitalHr" name="heart_rate" class="input" value="84" min="20" max="260" required />
+      </div>
+      <div class="form-group">
+        <label for="vitalSpo2">SpO2 (%) *</label>
+        <input type="number" id="vitalSpo2" name="spo2" class="input" value="96" min="40" max="100" required />
+      </div>
+      <div class="form-group">
+        <label for="vitalSys">Systolic BP (mmHg) *</label>
+        <input type="number" id="vitalSys" name="bp_systolic" class="input" value="124" min="40" max="300" required />
+      </div>
+      <div class="form-group">
+        <label for="vitalDia">Diastolic BP (mmHg) *</label>
+        <input type="number" id="vitalDia" name="bp_diastolic" class="input" value="80" min="20" max="200" required />
+      </div>
+      <div class="form-group">
+        <label for="vitalTemp">Temperature (°C) *</label>
+        <input type="number" id="vitalTemp" name="temperature" class="input" value="36.9" step="0.1" min="30" max="44" required />
+      </div>
+      <div class="form-group">
+        <label for="vitalRr">Respiratory Rate (/min) *</label>
+        <input type="number" id="vitalRr" name="respiratory_rate" class="input" value="16" min="4" max="70" required />
+      </div>
+      <div class="form-group">
+        <label for="vitalGlu">Blood Glucose (mg/dL) *</label>
+        <input type="number" id="vitalGlu" name="blood_glucose" class="input" value="108" min="20" max="700" required />
+      </div>
+      <div class="form-group span-2">
+        <label for="vitalSymptoms">Reported Symptoms (AI NLP signal)</label>
+        <input type="text" id="vitalSymptoms" name="symptoms" class="input" placeholder="e.g., shortness of breath, chest pain, dizziness..." />
+      </div>
+      <div class="span-2 form-actions">
+        <button type="submit" class="btn btn-primary">Analyze &amp; Save Reading</button>
+      </div>
+    </form>
+
+    <div class="divider"></div>
+    <h3 class="section-mini-title">Quick Telemetry Scenario Simulator</h3>
+    <p class="card-sub">Test the complete pipeline (AI Engine &rarr; Trigger Rule &rarr; Alert &rarr; SNS Notification).</p>
+    <div class="sim-buttons">
+      <button type="button" class="btn btn-danger btn-sm" data-sim="hypoxemia">Hypoxemia Event</button>
+      <button type="button" class="btn btn-warn btn-sm" data-sim="hypertensive">Hypertensive Surge</button>
+      <button type="button" class="btn btn-warn btn-sm" data-sim="hypoglycemia">Hypoglycemia Drop</button>
+      <button type="button" class="btn btn-danger btn-sm" data-sim="sepsis">Sepsis Spike</button>
+      <button type="button" class="btn btn-success btn-sm" data-sim="normal">Normal Check-in</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>AI Triage Result</h2>
+        <p class="card-sub">Real-time clinical intelligence output for the latest reading</p>
+      </div>
+    </div>
+    <div id="aiResultPanel" class="ai-result-empty">
+      <div class="empty-state">Submit or simulate a vital reading to inspect the AI risk breakdown, triggered rules, and SNS dispatch status.</div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>Recent Telemetry Stream</h2>
+      <p class="card-sub">Latest stored vital readings across all connected patients</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Patient</th>
+          <th>Source</th>
+          <th>HR</th>
+          <th>SpO2</th>
+          <th>BP</th>
+          <th>Temp</th>
+          <th>RR</th>
+          <th>Glucose</th>
+          <th>AI Risk</th>
+        </tr>
+      </thead>
+      <tbody id="vitalsHistoryBody">
+        <tr><td colspan="10" class="muted center">Loading telemetry...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
